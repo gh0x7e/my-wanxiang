@@ -156,42 +156,32 @@ base:
       - xform/^ch/Ⓘ/
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
-      - xform/^h/Ⓒ/
-      - xform/^n/Ⓒ/
-      - xform/^p/Ⓚ/
+      - xform/^n/Ⓗ/
       - xform/^q/Ⓚ/
-      - xform/^r/Ⓚ/
+      - xform/^r/Ⓟ/
       - xform/^s/Ⓜ/
-      - xform/^t/Ⓡ/
       - xform/^w/Ⓒ/
       - xform/^z/Ⓕ/
-      - xform/er(\d)$/Ⓚ$1/
+      - xform/(?:uan|ei|er)(\d)$/Ⓚ$1/
+      - xform/(?:en|iu)(\d)$/Ⓟ$1/
       - xform/iao(\d)$/Ⓥ$1/
-      - xform/iang(\d)$/Ⓒ$1/
-      - xform/ao(\d)$/Ⓘ$1/
+      - xform/(?:ao|ia)(\d)$/Ⓘ$1/
       - xform/(?:uang|ian)(\d)$/Ⓙ$1/
       - xform/(?:ue|uo)(\d)$/Ⓖ$1/
-      - xform/o(\d)$/Ⓒ$1/
-      - xform/en(\d)$/Ⓚ$1/
-      - xform/ia(\d)$/Ⓘ$1/
+      - xform/(?:iang|ou|o)(\d)$/Ⓗ$1/
+      - xform/(?:ui|un)(\d)$/Ⓒ$1/
       - xform/ve(\d)$/Ⓥ$1/
       - xform/(?:ing|ua)(\d)$/Ⓧ$1/
       - xform/(?:iong|uai|a)(\d)$/Ⓜ$1/
-      - xform/un(\d)$/Ⓒ$1/
-      - xform/uan(\d)$/Ⓚ$1/
       - xform/ai(\d)$/Ⓕ$1/
       - xform/an(\d)$/Ⓤ$1/
-      - xform/iu(\d)$/Ⓚ$1/
-      - xform/ei(\d)$/Ⓚ$1/
-      - xform/ui(\d)$/Ⓒ$1/
       - xform/ong(\d)$/Ⓥ$1/
-      - xform/(?:eng|in)(\d)$/Ⓡ$1/
+      - xform/(?:eng|in)(\d)$/Ⓣ$1/
       - xform/(?:ang|ie|v)(\d)$/Ⓛ$1/
-      - xform/ou(\d)$/Ⓒ$1/
       - xform/e(\d)$/Ⓨ$1/
       - xform/i(\d)$/Ⓓ$1/
       - xform/u(\d)$/Ⓑ$1/
-      - xlit/ⓇⓎⓊⒾⒹⒻⒼⒿⓀⓁⓍⒸⓋⒷⓂ/ryuidfgjklxcvbm/
+      - xlit/ⓉⓎⓊⒾⓅⒹⒻⒼⒽⒿⓀⓁⓍⒸⓋⒷⓂ/tyuipdfghjklxcvbm/
       - derive/^(..)(\d)$/$1/
       - derive/^(.).+(\d)$/$1$2/
 
@@ -215,28 +205,24 @@ base:
       - xform/^ch/Ⓘ/
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
-      - xform/^c/Ⓕ/
-      - xform/^p/Ⓒ/
+      - xform/^f/Ⓒ/
       - xform/^q/Ⓚ/
-      - xform/^r/Ⓒ/
+      - xform/^r/Ⓟ/
       - xform/(?:uang|iao)(\d)$/Ⓥ$1/
-      - xform/iang(\d)$/Ⓛ$1/
+      - xform/(?:iang|en)(\d)$/Ⓛ$1/
       - xform/ao(\d)$/Ⓦ$1/
       - xform/iong(\d)$/Ⓢ$1/
-      - xform/(?:ang|iu)(\d)$/Ⓕ$1/
+      - xform/(?:ang|iu)(\d)$/Ⓒ$1/
       - xform/ian(\d)$/Ⓤ$1/
       - xform/(?:ong|er)(\d)$/Ⓣ$1/
       - xform/(?:ia|uo)(\d)$/Ⓝ$1/
       - xform/uai(\d)$/Ⓢ$1/
       - xform/(?:eng|ie)(\d)$/Ⓙ$1/
-      - xform/uan(\d)$/Ⓖ$1/
+      - xform/(?:uan|o|v)(\d)$/Ⓖ$1/
       - xform/ai(\d)$/Ⓩ$1/
       - xform/an(\d)$/Ⓘ$1/
-      - xform/en(\d)$/Ⓛ$1/
-      - xform/(?:ou|ve)(\d)$/Ⓒ$1/
+      - xform/(?:ou|ve)(\d)$/Ⓟ$1/
       - xform/(?:ing|ua)(\d)$/Ⓓ$1/
-      - xform/o(\d)$/Ⓖ$1/
-      - xform/v(\d)$/Ⓖ$1/
       - xform/(?:in|ui)(\d)$/Ⓜ$1/
       - xform/(?:ei|ue)(\d)$/Ⓨ$1/
       - xform/e(\d)$/Ⓧ$1/
@@ -244,7 +230,7 @@ base:
       - xform/a(\d)$/Ⓢ$1/
       - xform/i(\d)$/Ⓚ$1/
       - xform/u(\d)$/Ⓑ$1/
-      - xlit/ⓌⓉⓎⓊⒾⓈⒹⒻⒼⒽⒿⓀⓁⓏⓍⒸⓋⒷⓃⓂ/wtyuisdfghjklzxcvbnm/
+      - xlit/ⓌⓉⓎⓊⒾⓅⓈⒹⒼⒽⒿⓀⓁⓏⓍⒸⓋⒷⓃⓂ/wtyuipsdghjklzxcvbnm/
       - derive/^(.+)(\d)$/$1/
       - derive/^(.).+(\d)$/$1$2/
 
@@ -269,7 +255,7 @@ base:
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
       - xform/(?:uang|ian)(\d)$/Ⓓ$1/
-      - xform/iang(\d)$/Ⓧ$1/
+      - xform/(?:iang|ui)(\d)$/Ⓧ$1/
       - xform/ou(\d)$/Ⓝ$1/
       - xform/ang(\d)$/Ⓕ$1/
       - xform/ie(\d)$/Ⓩ$1/
@@ -277,17 +263,15 @@ base:
       - xform/ing(\d)$/Ⓛ$1/
       - xform/(?:iao|uai)(\d)$/Ⓚ$1/
       - xform/iu(\d)$/Ⓢ$1/
-      - xform/uan(\d)$/Ⓠ$1/
+      - xform/(?:uan|ve)(\d)$/Ⓠ$1/
       - xform/ai(\d)$/Ⓟ$1/
       - xform/an(\d)$/Ⓡ$1/
       - xform/ao(\d)$/Ⓜ$1/
-      - xform/ui(\d)$/Ⓧ$1/
       - xform/(?:uo|o)(\d)$/Ⓦ$1/
       - xform/(?:ei|ia)(\d)$/Ⓖ$1/
       - xform/(?:ua|in)(\d)$/Ⓗ$1/
       - xform/(?:iong|en|v)(\d)$/Ⓤ$1/
       - xform/(?:ong|er)(\d)$/Ⓘ$1/
-      - xform/ve(\d)$/Ⓠ$1/
       - xform/un(\d)$/Ⓒ$1/
       - xform/a(\d)$/Ⓣ$1/
       - xform/e(\d)$/Ⓑ$1/
@@ -318,13 +302,13 @@ base:
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
       - xform/iao(\d)$/Ⓧ$1/
-      - xform/(?:iong|ao)(\d)$/Ⓐ$1/
+      - xform/iong(\d)$/Ⓜ$1/
       - xform/eng(\d)$/Ⓥ$1/
       - xform/(?:uang|ian)(\d)$/Ⓝ$1/
       - xform/(?:iang|en)(\d)$/Ⓡ$1/
       - xform/ang(\d)$/Ⓤ$1/
       - xform/(?:ing|ua)(\d)$/Ⓟ$1/
-      - xform/(?:uai|v)(\d)$/Ⓗ$1/
+      - xform/(?:uai|v)(\d)$/Ⓛ$1/
       - xform/ve(\d)$/Ⓢ$1/
       - xform/uan(\d)$/Ⓞ$1/
       - xform/an(\d)$/Ⓨ$1/
@@ -335,9 +319,11 @@ base:
       - xform/iu(\d)$/Ⓠ$1/
       - xform/ou(\d)$/Ⓣ$1/
       - xform/(?:ai|ue)(\d)$/Ⓚ$1/
-      - xform/(?:ia|e)(\d)$/Ⓜ$1/
+      - xform/(?:ao|ia)(\d)$/Ⓐ$1/
+      - xform/e(\d)$/Ⓜ$1/
       - xform/(?:in|ui)(\d)$/Ⓕ$1/
-      - xform/(?:un|o)(\d)$/Ⓛ$1/
+      - xform/un(\d)$/Ⓗ$1/
+      - xform/o(\d)$/Ⓛ$1/
       - xform/a(\d)$/Ⓓ$1/
       - xform/i(\d)$/Ⓑ$1/
       - xform/u(\d)$/Ⓦ$1/
@@ -366,18 +352,16 @@ base:
       - xform/^ch/Ⓘ/
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
-      - xform/uang(\d)$/Ⓥ$1/
+      - xform/(?:uang|ing)(\d)$/Ⓥ$1/
       - xform/(?:iong|ong)(\d)$/Ⓣ$1/
-      - xform/iao(\d)$/Ⓚ$1/
+      - xform/(?:iao|uai)(\d)$/Ⓚ$1/
       - xform/(?:iang|ua)(\d)$/Ⓗ$1/
       - xform/ao(\d)$/Ⓟ$1/
       - xform/eng(\d)$/Ⓝ$1/
       - xform/ian(\d)$/Ⓩ$1/
       - xform/(?:en|v)(\d)$/Ⓤ$1/
       - xform/ang(\d)$/Ⓕ$1/
-      - xform/ing(\d)$/Ⓥ$1/
-      - xform/uai(\d)$/Ⓚ$1/
-      - xform/ve(\d)$/Ⓧ$1/
+      - xform/(?:ue|ve|ui)(\d)$/Ⓧ$1/
       - xform/uan(\d)$/Ⓠ$1/
       - xform/ai(\d)$/Ⓒ$1/
       - xform/an(\d)$/Ⓡ$1/
@@ -386,9 +370,7 @@ base:
       - xform/ie(\d)$/Ⓢ$1/
       - xform/iu(\d)$/Ⓖ$1/
       - xform/ou(\d)$/Ⓞ$1/
-      - xform/ue(\d)$/Ⓧ$1/
       - xform/e(\d)$/Ⓜ$1/
-      - xform/ui(\d)$/Ⓧ$1/
       - xform/(?:uo|o)(\d)$/Ⓦ$1/
       - xform/un(\d)$/Ⓙ$1/
       - xform/(?:ia|a)(\d)$/Ⓓ$1/
@@ -432,21 +414,18 @@ base:
       - xform/ai(\d)$/Ⓒ$1/
       - xform/an(\d)$/Ⓕ$1/
       - xform/ei(\d)$/Ⓨ$1/
-      - xform/ua(\d)$/Ⓗ$1/
       - xform/ie(\d)$/Ⓡ$1/
       - xform/in(\d)$/Ⓖ$1/
       - xform/(?:ue|uo)(\d)$/Ⓧ$1/
       - xform/iu(\d)$/Ⓘ$1/
-      - xform/ve(\d)$/Ⓝ$1/
+      - xform/(?:ve|ui)(\d)$/Ⓝ$1/
       - xform/(?:eng|er)(\d)$/Ⓙ$1/
       - xform/e(\d)$/Ⓜ$1/
-      - xform/ui(\d)$/Ⓝ$1/
-      - xform/o(\d)$/Ⓗ$1/
+      - xform/(?:ua|o|v)(\d)$/Ⓗ$1/
       - xform/un(\d)$/Ⓔ$1/
       - xform/a(\d)$/Ⓓ$1/
       - xform/i(\d)$/Ⓛ$1/
       - xform/u(\d)$/Ⓑ$1/
-      - xform/v(\d)$/Ⓗ$1/
       - xlit/ⓆⓌⒺⓇⓉⓎⓊⒾⓄⓅⒶⓈⒹⒻⒼⒽⒿⓀⓁⓏⓍⒸⓋⒷⓃⓂ/qwertyuiopasdfghjklzxcvbnm/
       - derive/^(.+)(\d)$/$1/
       - derive/^(.).+(\d)$/$1$2/
@@ -471,29 +450,25 @@ base:
       - xform/^ch/Ⓘ/
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
-      - xform/uang(\d)$/Ⓔ$1/
+      - xform/(?:uang|ing|er)(\d)$/Ⓔ$1/
       - xform/iong(\d)$/Ⓜ$1/
       - xform/iao(\d)$/Ⓧ$1/
-      - xform/iang(\d)$/Ⓡ$1/
+      - xform/(?:iang|en)(\d)$/Ⓡ$1/
       - xform/ao(\d)$/Ⓒ$1/
       - xform/eng(\d)$/Ⓥ$1/
       - xform/ang(\d)$/Ⓤ$1/
-      - xform/ing(\d)$/Ⓔ$1/
       - xform/(?:ian|ua)(\d)$/Ⓝ$1/
-      - xform/er(\d)$/Ⓔ$1/
-      - xform/uai(\d)$/Ⓗ$1/
+      - xform/(?:uai|ve)(\d)$/Ⓗ$1/
       - xform/iu(\d)$/Ⓠ$1/
       - xform/uan(\d)$/Ⓞ$1/
       - xform/an(\d)$/Ⓨ$1/
       - xform/ei(\d)$/Ⓖ$1/
-      - xform/en(\d)$/Ⓡ$1/
       - xform/(?:ong|ia)(\d)$/Ⓣ$1/
       - xform/ie(\d)$/Ⓙ$1/
       - xform/ou(\d)$/Ⓦ$1/
       - xform/(?:in|ui)(\d)$/Ⓟ$1/
       - xform/(?:ai|ue)(\d)$/Ⓚ$1/
       - xform/uo(\d)$/Ⓘ$1/
-      - xform/ve(\d)$/Ⓗ$1/
       - xform/un(\d)$/Ⓐ$1/
       - xform/a(\d)$/Ⓓ$1/
       - xform/e(\d)$/Ⓜ$1/
@@ -524,17 +499,15 @@ base:
       - xform/^ch/Ⓘ/
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
-      - xform/uang(\d)$/Ⓣ$1/
-      - xform/iong(\d)$/Ⓖ$1/
-      - xform/iao(\d)$/Ⓒ$1/
+      - xform/(?:uang|iu)(\d)$/Ⓣ$1/
+      - xform/(?:iong|uo)(\d)$/Ⓖ$1/
+      - xform/(?:iao|ua)(\d)$/Ⓒ$1/
       - xform/iang(\d)$/Ⓛ$1/
       - xform/ao(\d)$/Ⓓ$1/
       - xform/(?:ong|ia)(\d)$/Ⓙ$1/
       - xform/ian(\d)$/Ⓝ$1/
       - xform/en(\d)$/Ⓡ$1/
       - xform/ang(\d)$/Ⓨ$1/
-      - xform/iu(\d)$/Ⓣ$1/
-      - xform/ua(\d)$/Ⓒ$1/
       - xform/(?:ing|uai)(\d)$/Ⓚ$1/
       - xform/ie(\d)$/Ⓑ$1/
       - xform/uan(\d)$/Ⓠ$1/
@@ -545,7 +518,6 @@ base:
       - xform/(?:in|ui)(\d)$/Ⓗ$1/
       - xform/ou(\d)$/Ⓕ$1/
       - xform/(?:ue|v)(\d)$/Ⓥ$1/
-      - xform/uo(\d)$/Ⓖ$1/
       - xform/ve(\d)$/Ⓟ$1/
       - xform/un(\d)$/Ⓜ$1/
       - xform/a(\d)$/Ⓐ$1/
@@ -670,42 +642,32 @@ lite:
       - xform/^ch/Ⓘ/
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
-      - xform/^h/Ⓒ/
-      - xform/^n/Ⓒ/
-      - xform/^p/Ⓚ/
+      - xform/^n/Ⓗ/
       - xform/^q/Ⓚ/
-      - xform/^r/Ⓚ/
+      - xform/^r/Ⓟ/
       - xform/^s/Ⓜ/
-      - xform/^t/Ⓡ/
       - xform/^w/Ⓒ/
       - xform/^z/Ⓕ/
-      - xform/er$/Ⓚ/
+      - xform/(?:uan|ei|er)$/Ⓚ/
+      - xform/(?:en|iu)$/Ⓟ/
       - xform/iao$/Ⓥ/
-      - xform/iang$/Ⓒ/
-      - xform/ao$/Ⓘ/
+      - xform/(?:ao|ia)$/Ⓘ/
       - xform/(?:uang|ian)$/Ⓙ/
       - xform/(?:ue|uo)$/Ⓖ/
-      - xform/o$/Ⓒ/
-      - xform/en$/Ⓚ/
-      - xform/ia$/Ⓘ/
+      - xform/(?:iang|ou|o)$/Ⓗ/
+      - xform/(?:ui|un)$/Ⓒ/
       - xform/ve$/Ⓥ/
       - xform/(?:ing|ua)$/Ⓧ/
       - xform/(?:iong|uai|a)$/Ⓜ/
-      - xform/un$/Ⓒ/
-      - xform/uan$/Ⓚ/
       - xform/ai$/Ⓕ/
       - xform/an$/Ⓤ/
-      - xform/iu$/Ⓚ/
-      - xform/ei$/Ⓚ/
-      - xform/ui$/Ⓒ/
       - xform/ong$/Ⓥ/
-      - xform/(?:eng|in)$/Ⓡ/
+      - xform/(?:eng|in)$/Ⓣ/
       - xform/(?:ang|ie|v)$/Ⓛ/
-      - xform/ou$/Ⓒ/
       - xform/e$/Ⓨ/
       - xform/i$/Ⓓ/
       - xform/u$/Ⓑ/
-      - xlit/ⓇⓎⓊⒾⒹⒻⒼⒿⓀⓁⓍⒸⓋⒷⓂ/ryuidfgjklxcvbm/
+      - xlit/ⓉⓎⓊⒾⓅⒹⒻⒼⒽⒿⓀⓁⓍⒸⓋⒷⓂ/tyuipdfghjklxcvbm/
 
   乱序二十:
     __append:
@@ -715,28 +677,24 @@ lite:
       - xform/^ch/Ⓘ/
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
-      - xform/^c/Ⓕ/
-      - xform/^p/Ⓒ/
+      - xform/^f/Ⓒ/
       - xform/^q/Ⓚ/
-      - xform/^r/Ⓒ/
+      - xform/^r/Ⓟ/
       - xform/(?:uang|iao)$/Ⓥ/
-      - xform/iang$/Ⓛ/
+      - xform/(?:iang|en)$/Ⓛ/
       - xform/ao$/Ⓦ/
       - xform/iong$/Ⓢ/
-      - xform/(?:ang|iu)$/Ⓕ/
+      - xform/(?:ang|iu)$/Ⓒ/
       - xform/ian$/Ⓤ/
       - xform/(?:ong|er)$/Ⓣ/
       - xform/(?:ia|uo)$/Ⓝ/
       - xform/uai$/Ⓢ/
       - xform/(?:eng|ie)$/Ⓙ/
-      - xform/uan$/Ⓖ/
+      - xform/(?:uan|o|v)$/Ⓖ/
       - xform/ai$/Ⓩ/
       - xform/an$/Ⓘ/
-      - xform/en$/Ⓛ/
-      - xform/(?:ou|ve)$/Ⓒ/
+      - xform/(?:ou|ve)$/Ⓟ/
       - xform/(?:ing|ua)$/Ⓓ/
-      - xform/o$/Ⓖ/
-      - xform/v$/Ⓖ/
       - xform/(?:in|ui)$/Ⓜ/
       - xform/(?:ei|ue)$/Ⓨ/
       - xform/e$/Ⓧ/
@@ -744,7 +702,7 @@ lite:
       - xform/a$/Ⓢ/
       - xform/i$/Ⓚ/
       - xform/u$/Ⓑ/
-      - xlit/ⓌⓉⓎⓊⒾⓈⒹⒻⒼⒽⒿⓀⓁⓏⓍⒸⓋⒷⓃⓂ/wtyuisdfghjklzxcvbnm/
+      - xlit/ⓌⓉⓎⓊⒾⓅⓈⒹⒼⒽⒿⓀⓁⓏⓍⒸⓋⒷⓃⓂ/wtyuipsdghjklzxcvbnm/
 
   乱序二三:
     __append:
@@ -755,7 +713,7 @@ lite:
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
       - xform/(?:uang|ian)$/Ⓓ/
-      - xform/iang$/Ⓧ/
+      - xform/(?:iang|ui)$/Ⓧ/
       - xform/ou$/Ⓝ/
       - xform/ang$/Ⓕ/
       - xform/ie$/Ⓩ/
@@ -763,17 +721,15 @@ lite:
       - xform/ing$/Ⓛ/
       - xform/(?:iao|uai)$/Ⓚ/
       - xform/iu$/Ⓢ/
-      - xform/uan$/Ⓠ/
+      - xform/(?:uan|ve)$/Ⓠ/
       - xform/ai$/Ⓟ/
       - xform/an$/Ⓡ/
       - xform/ao$/Ⓜ/
-      - xform/ui$/Ⓧ/
       - xform/(?:uo|o)$/Ⓦ/
       - xform/(?:ei|ia)$/Ⓖ/
       - xform/(?:ua|in)$/Ⓗ/
       - xform/(?:iong|en|v)$/Ⓤ/
       - xform/(?:ong|er)$/Ⓘ/
-      - xform/ve$/Ⓠ/
       - xform/un$/Ⓒ/
       - xform/a$/Ⓣ/
       - xform/e$/Ⓑ/
@@ -790,13 +746,13 @@ lite:
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
       - xform/iao$/Ⓧ/
-      - xform/(?:iong|ao)$/Ⓐ/
+      - xform/iong$/Ⓜ/
       - xform/eng$/Ⓥ/
       - xform/(?:uang|ian)$/Ⓝ/
       - xform/(?:iang|en)$/Ⓡ/
       - xform/ang$/Ⓤ/
       - xform/(?:ing|ua)$/Ⓟ/
-      - xform/(?:uai|v)$/Ⓗ/
+      - xform/(?:uai|v)$/Ⓛ/
       - xform/ve$/Ⓢ/
       - xform/uan$/Ⓞ/
       - xform/an$/Ⓨ/
@@ -807,9 +763,11 @@ lite:
       - xform/iu$/Ⓠ/
       - xform/ou$/Ⓣ/
       - xform/(?:ai|ue)$/Ⓚ/
-      - xform/(?:ia|e)$/Ⓜ/
+      - xform/(?:ao|ia)$/Ⓐ/
+      - xform/e$/Ⓜ/
       - xform/(?:in|ui)$/Ⓕ/
-      - xform/(?:un|o)$/Ⓛ/
+      - xform/un$/Ⓗ/
+      - xform/o$/Ⓛ/
       - xform/a$/Ⓓ/
       - xform/i$/Ⓑ/
       - xform/u$/Ⓦ/
@@ -824,18 +782,16 @@ lite:
       - xform/^ch/Ⓘ/
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
-      - xform/uang$/Ⓥ/
+      - xform/(?:uang|ing)$/Ⓥ/
       - xform/(?:iong|ong)$/Ⓣ/
-      - xform/iao$/Ⓚ/
+      - xform/(?:iao|uai)$/Ⓚ/
       - xform/(?:iang|ua)$/Ⓗ/
       - xform/ao$/Ⓟ/
       - xform/eng$/Ⓝ/
       - xform/ian$/Ⓩ/
       - xform/(?:en|v)$/Ⓤ/
       - xform/ang$/Ⓕ/
-      - xform/ing$/Ⓥ/
-      - xform/uai$/Ⓚ/
-      - xform/ve$/Ⓧ/
+      - xform/(?:ue|ve|ui)$/Ⓧ/
       - xform/uan$/Ⓠ/
       - xform/ai$/Ⓒ/
       - xform/an$/Ⓡ/
@@ -844,9 +800,7 @@ lite:
       - xform/ie$/Ⓢ/
       - xform/iu$/Ⓖ/
       - xform/ou$/Ⓞ/
-      - xform/ue$/Ⓧ/
       - xform/e$/Ⓜ/
-      - xform/ui$/Ⓧ/
       - xform/(?:uo|o)$/Ⓦ/
       - xform/un$/Ⓙ/
       - xform/(?:ia|a)$/Ⓓ/
@@ -876,21 +830,18 @@ lite:
       - xform/ai$/Ⓒ/
       - xform/an$/Ⓕ/
       - xform/ei$/Ⓨ/
-      - xform/ua$/Ⓗ/
       - xform/ie$/Ⓡ/
       - xform/in$/Ⓖ/
       - xform/(?:ue|uo)$/Ⓧ/
       - xform/iu$/Ⓘ/
-      - xform/ve$/Ⓝ/
+      - xform/(?:ve|ui)$/Ⓝ/
       - xform/(?:eng|er)$/Ⓙ/
       - xform/e$/Ⓜ/
-      - xform/ui$/Ⓝ/
-      - xform/o$/Ⓗ/
+      - xform/(?:ua|o|v)$/Ⓗ/
       - xform/un$/Ⓔ/
       - xform/a$/Ⓓ/
       - xform/i$/Ⓛ/
       - xform/u$/Ⓑ/
-      - xform/v$/Ⓗ/
       - xlit/ⓆⓌⒺⓇⓉⓎⓊⒾⓄⓅⒶⓈⒹⒻⒼⒽⒿⓀⓁⓏⓍⒸⓋⒷⓃⓂ/qwertyuiopasdfghjklzxcvbnm/
 
   乱序手机:
@@ -901,29 +852,25 @@ lite:
       - xform/^ch/Ⓘ/
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
-      - xform/uang$/Ⓔ/
+      - xform/(?:uang|ing|er)$/Ⓔ/
       - xform/iong$/Ⓜ/
       - xform/iao$/Ⓧ/
-      - xform/iang$/Ⓡ/
+      - xform/(?:iang|en)$/Ⓡ/
       - xform/ao$/Ⓒ/
       - xform/eng$/Ⓥ/
       - xform/ang$/Ⓤ/
-      - xform/ing$/Ⓔ/
       - xform/(?:ian|ua)$/Ⓝ/
-      - xform/er$/Ⓔ/
-      - xform/uai$/Ⓗ/
+      - xform/(?:uai|ve)$/Ⓗ/
       - xform/iu$/Ⓠ/
       - xform/uan$/Ⓞ/
       - xform/an$/Ⓨ/
       - xform/ei$/Ⓖ/
-      - xform/en$/Ⓡ/
       - xform/(?:ong|ia)$/Ⓣ/
       - xform/ie$/Ⓙ/
       - xform/ou$/Ⓦ/
       - xform/(?:in|ui)$/Ⓟ/
       - xform/(?:ai|ue)$/Ⓚ/
       - xform/uo$/Ⓘ/
-      - xform/ve$/Ⓗ/
       - xform/un$/Ⓐ/
       - xform/a$/Ⓓ/
       - xform/e$/Ⓜ/
@@ -940,17 +887,15 @@ lite:
       - xform/^ch/Ⓘ/
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
-      - xform/uang$/Ⓣ/
-      - xform/iong$/Ⓖ/
-      - xform/iao$/Ⓒ/
+      - xform/(?:uang|iu)$/Ⓣ/
+      - xform/(?:iong|uo)$/Ⓖ/
+      - xform/(?:iao|ua)$/Ⓒ/
       - xform/iang$/Ⓛ/
       - xform/ao$/Ⓓ/
       - xform/(?:ong|ia)$/Ⓙ/
       - xform/ian$/Ⓝ/
       - xform/en$/Ⓡ/
       - xform/ang$/Ⓨ/
-      - xform/iu$/Ⓣ/
-      - xform/ua$/Ⓒ/
       - xform/(?:ing|uai)$/Ⓚ/
       - xform/ie$/Ⓑ/
       - xform/uan$/Ⓠ/
@@ -961,7 +906,6 @@ lite:
       - xform/(?:in|ui)$/Ⓗ/
       - xform/ou$/Ⓕ/
       - xform/(?:ue|v)$/Ⓥ/
-      - xform/uo$/Ⓖ/
       - xform/ve$/Ⓟ/
       - xform/un$/Ⓜ/
       - xform/a$/Ⓐ/
@@ -1051,42 +995,32 @@ pro:
       - xform/^ch/Ⓘ/
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
-      - xform/^h/Ⓒ/
-      - xform/^n/Ⓒ/
-      - xform/^p/Ⓚ/
+      - xform/^n/Ⓗ/
       - xform/^q/Ⓚ/
-      - xform/^r/Ⓚ/
+      - xform/^r/Ⓟ/
       - xform/^s/Ⓜ/
-      - xform/^t/Ⓡ/
       - xform/^w/Ⓒ/
       - xform/^z/Ⓕ/
-      - xform/er(\d);/Ⓚ$1;/
+      - xform/(?:uan|ei|er)(\d);/Ⓚ$1;/
+      - xform/(?:en|iu)(\d);/Ⓟ$1;/
       - xform/iao(\d);/Ⓥ$1;/
-      - xform/iang(\d);/Ⓒ$1;/
-      - xform/ao(\d);/Ⓘ$1;/
+      - xform/(?:ao|ia)(\d);/Ⓘ$1;/
       - xform/(?:uang|ian)(\d);/Ⓙ$1;/
       - xform/(?:ue|uo)(\d);/Ⓖ$1;/
-      - xform/o(\d);/Ⓒ$1;/
-      - xform/en(\d);/Ⓚ$1;/
-      - xform/ia(\d);/Ⓘ$1;/
+      - xform/(?:iang|ou|o)(\d);/Ⓗ$1;/
+      - xform/(?:ui|un)(\d);/Ⓒ$1;/
       - xform/ve(\d);/Ⓥ$1;/
       - xform/(?:ing|ua)(\d);/Ⓧ$1;/
       - xform/(?:iong|uai|a)(\d);/Ⓜ$1;/
-      - xform/un(\d);/Ⓒ$1;/
-      - xform/uan(\d);/Ⓚ$1;/
       - xform/ai(\d);/Ⓕ$1;/
       - xform/an(\d);/Ⓤ$1;/
-      - xform/iu(\d);/Ⓚ$1;/
-      - xform/ei(\d);/Ⓚ$1;/
-      - xform/ui(\d);/Ⓒ$1;/
       - xform/ong(\d);/Ⓥ$1;/
-      - xform/(?:eng|in)(\d);/Ⓡ$1;/
+      - xform/(?:eng|in)(\d);/Ⓣ$1;/
       - xform/(?:ang|ie|v)(\d);/Ⓛ$1;/
-      - xform/ou(\d);/Ⓒ$1;/
       - xform/e(\d);/Ⓨ$1;/
       - xform/i(\d);/Ⓓ$1;/
       - xform/u(\d);/Ⓑ$1;/
-      - xlit/ⓇⓎⓊⒾⒹⒻⒼⒿⓀⓁⓍⒸⓋⒷⓂ/ryuidfgjklxcvbm/
+      - xlit/ⓉⓎⓊⒾⓅⒹⒻⒼⒽⒿⓀⓁⓍⒸⓋⒷⓂ/tyuipdfghjklxcvbm/
 
   乱序二十:
     __append:
@@ -1107,28 +1041,24 @@ pro:
       - xform/^ch/Ⓘ/
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
-      - xform/^c/Ⓕ/
-      - xform/^p/Ⓒ/
+      - xform/^f/Ⓒ/
       - xform/^q/Ⓚ/
-      - xform/^r/Ⓒ/
+      - xform/^r/Ⓟ/
       - xform/(?:uang|iao)(\d);/Ⓥ$1;/
-      - xform/iang(\d);/Ⓛ$1;/
+      - xform/(?:iang|en)(\d);/Ⓛ$1;/
       - xform/ao(\d);/Ⓦ$1;/
       - xform/iong(\d);/Ⓢ$1;/
-      - xform/(?:ang|iu)(\d);/Ⓕ$1;/
+      - xform/(?:ang|iu)(\d);/Ⓒ$1;/
       - xform/ian(\d);/Ⓤ$1;/
       - xform/(?:ong|er)(\d);/Ⓣ$1;/
       - xform/(?:ia|uo)(\d);/Ⓝ$1;/
       - xform/uai(\d);/Ⓢ$1;/
       - xform/(?:eng|ie)(\d);/Ⓙ$1;/
-      - xform/uan(\d);/Ⓖ$1;/
+      - xform/(?:uan|o|v)(\d);/Ⓖ$1;/
       - xform/ai(\d);/Ⓩ$1;/
       - xform/an(\d);/Ⓘ$1;/
-      - xform/en(\d);/Ⓛ$1;/
-      - xform/(?:ou|ve)(\d);/Ⓒ$1;/
+      - xform/(?:ou|ve)(\d);/Ⓟ$1;/
       - xform/(?:ing|ua)(\d);/Ⓓ$1;/
-      - xform/o(\d);/Ⓖ$1;/
-      - xform/v(\d);/Ⓖ$1;/
       - xform/(?:in|ui)(\d);/Ⓜ$1;/
       - xform/(?:ei|ue)(\d);/Ⓨ$1;/
       - xform/e(\d);/Ⓧ$1;/
@@ -1136,7 +1066,7 @@ pro:
       - xform/a(\d);/Ⓢ$1;/
       - xform/i(\d);/Ⓚ$1;/
       - xform/u(\d);/Ⓑ$1;/
-      - xlit/ⓌⓉⓎⓊⒾⓈⒹⒻⒼⒽⒿⓀⓁⓏⓍⒸⓋⒷⓃⓂ/wtyuisdfghjklzxcvbnm/
+      - xlit/ⓌⓉⓎⓊⒾⓅⓈⒹⒼⒽⒿⓀⓁⓏⓍⒸⓋⒷⓃⓂ/wtyuipsdghjklzxcvbnm/
 
   乱序二三:
     __append:
@@ -1158,7 +1088,7 @@ pro:
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
       - xform/(?:uang|ian)(\d);/Ⓓ$1;/
-      - xform/iang(\d);/Ⓧ$1;/
+      - xform/(?:iang|ui)(\d);/Ⓧ$1;/
       - xform/ou(\d);/Ⓝ$1;/
       - xform/ang(\d);/Ⓕ$1;/
       - xform/ie(\d);/Ⓩ$1;/
@@ -1166,17 +1096,15 @@ pro:
       - xform/ing(\d);/Ⓛ$1;/
       - xform/(?:iao|uai)(\d);/Ⓚ$1;/
       - xform/iu(\d);/Ⓢ$1;/
-      - xform/uan(\d);/Ⓠ$1;/
+      - xform/(?:uan|ve)(\d);/Ⓠ$1;/
       - xform/ai(\d);/Ⓟ$1;/
       - xform/an(\d);/Ⓡ$1;/
       - xform/ao(\d);/Ⓜ$1;/
-      - xform/ui(\d);/Ⓧ$1;/
       - xform/(?:uo|o)(\d);/Ⓦ$1;/
       - xform/(?:ei|ia)(\d);/Ⓖ$1;/
       - xform/(?:ua|in)(\d);/Ⓗ$1;/
       - xform/(?:iong|en|v)(\d);/Ⓤ$1;/
       - xform/(?:ong|er)(\d);/Ⓘ$1;/
-      - xform/ve(\d);/Ⓠ$1;/
       - xform/un(\d);/Ⓒ$1;/
       - xform/a(\d);/Ⓣ$1;/
       - xform/e(\d);/Ⓑ$1;/
@@ -1204,13 +1132,13 @@ pro:
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
       - xform/iao(\d);/Ⓧ$1;/
-      - xform/(?:iong|ao)(\d);/Ⓐ$1;/
+      - xform/iong(\d);/Ⓜ$1;/
       - xform/eng(\d);/Ⓥ$1;/
       - xform/(?:uang|ian)(\d);/Ⓝ$1;/
       - xform/(?:iang|en)(\d);/Ⓡ$1;/
       - xform/ang(\d);/Ⓤ$1;/
       - xform/(?:ing|ua)(\d);/Ⓟ$1;/
-      - xform/(?:uai|v)(\d);/Ⓗ$1;/
+      - xform/(?:uai|v)(\d);/Ⓛ$1;/
       - xform/ve(\d);/Ⓢ$1;/
       - xform/uan(\d);/Ⓞ$1;/
       - xform/an(\d);/Ⓨ$1;/
@@ -1221,9 +1149,11 @@ pro:
       - xform/iu(\d);/Ⓠ$1;/
       - xform/ou(\d);/Ⓣ$1;/
       - xform/(?:ai|ue)(\d);/Ⓚ$1;/
-      - xform/(?:ia|e)(\d);/Ⓜ$1;/
+      - xform/(?:ao|ia)(\d);/Ⓐ$1;/
+      - xform/e(\d);/Ⓜ$1;/
       - xform/(?:in|ui)(\d);/Ⓕ$1;/
-      - xform/(?:un|o)(\d);/Ⓛ$1;/
+      - xform/un(\d);/Ⓗ$1;/
+      - xform/o(\d);/Ⓛ$1;/
       - xform/a(\d);/Ⓓ$1;/
       - xform/i(\d);/Ⓑ$1;/
       - xform/u(\d);/Ⓦ$1;/
@@ -1249,18 +1179,16 @@ pro:
       - xform/^ch/Ⓘ/
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
-      - xform/uang(\d);/Ⓥ$1;/
+      - xform/(?:uang|ing)(\d);/Ⓥ$1;/
       - xform/(?:iong|ong)(\d);/Ⓣ$1;/
-      - xform/iao(\d);/Ⓚ$1;/
+      - xform/(?:iao|uai)(\d);/Ⓚ$1;/
       - xform/(?:iang|ua)(\d);/Ⓗ$1;/
       - xform/ao(\d);/Ⓟ$1;/
       - xform/eng(\d);/Ⓝ$1;/
       - xform/ian(\d);/Ⓩ$1;/
       - xform/(?:en|v)(\d);/Ⓤ$1;/
       - xform/ang(\d);/Ⓕ$1;/
-      - xform/ing(\d);/Ⓥ$1;/
-      - xform/uai(\d);/Ⓚ$1;/
-      - xform/ve(\d);/Ⓧ$1;/
+      - xform/(?:ue|ve|ui)(\d);/Ⓧ$1;/
       - xform/uan(\d);/Ⓠ$1;/
       - xform/ai(\d);/Ⓒ$1;/
       - xform/an(\d);/Ⓡ$1;/
@@ -1269,9 +1197,7 @@ pro:
       - xform/ie(\d);/Ⓢ$1;/
       - xform/iu(\d);/Ⓖ$1;/
       - xform/ou(\d);/Ⓞ$1;/
-      - xform/ue(\d);/Ⓧ$1;/
       - xform/e(\d);/Ⓜ$1;/
-      - xform/ui(\d);/Ⓧ$1;/
       - xform/(?:uo|o)(\d);/Ⓦ$1;/
       - xform/un(\d);/Ⓙ$1;/
       - xform/(?:ia|a)(\d);/Ⓓ$1;/
@@ -1312,21 +1238,18 @@ pro:
       - xform/ai(\d);/Ⓒ$1;/
       - xform/an(\d);/Ⓕ$1;/
       - xform/ei(\d);/Ⓨ$1;/
-      - xform/ua(\d);/Ⓗ$1;/
       - xform/ie(\d);/Ⓡ$1;/
       - xform/in(\d);/Ⓖ$1;/
       - xform/(?:ue|uo)(\d);/Ⓧ$1;/
       - xform/iu(\d);/Ⓘ$1;/
-      - xform/ve(\d);/Ⓝ$1;/
+      - xform/(?:ve|ui)(\d);/Ⓝ$1;/
       - xform/(?:eng|er)(\d);/Ⓙ$1;/
       - xform/e(\d);/Ⓜ$1;/
-      - xform/ui(\d);/Ⓝ$1;/
-      - xform/o(\d);/Ⓗ$1;/
+      - xform/(?:ua|o|v)(\d);/Ⓗ$1;/
       - xform/un(\d);/Ⓔ$1;/
       - xform/a(\d);/Ⓓ$1;/
       - xform/i(\d);/Ⓛ$1;/
       - xform/u(\d);/Ⓑ$1;/
-      - xform/v(\d);/Ⓗ$1;/
       - xlit/ⓆⓌⒺⓇⓉⓎⓊⒾⓄⓅⒶⓈⒹⒻⒼⒽⒿⓀⓁⓏⓍⒸⓋⒷⓃⓂ/qwertyuiopasdfghjklzxcvbnm/
 
   乱序手机:
@@ -1348,29 +1271,25 @@ pro:
       - xform/^ch/Ⓘ/
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
-      - xform/uang(\d);/Ⓔ$1;/
+      - xform/(?:uang|ing|er)(\d);/Ⓔ$1;/
       - xform/iong(\d);/Ⓜ$1;/
       - xform/iao(\d);/Ⓧ$1;/
-      - xform/iang(\d);/Ⓡ$1;/
+      - xform/(?:iang|en)(\d);/Ⓡ$1;/
       - xform/ao(\d);/Ⓒ$1;/
       - xform/eng(\d);/Ⓥ$1;/
       - xform/ang(\d);/Ⓤ$1;/
-      - xform/ing(\d);/Ⓔ$1;/
       - xform/(?:ian|ua)(\d);/Ⓝ$1;/
-      - xform/er(\d);/Ⓔ$1;/
-      - xform/uai(\d);/Ⓗ$1;/
+      - xform/(?:uai|ve)(\d);/Ⓗ$1;/
       - xform/iu(\d);/Ⓠ$1;/
       - xform/uan(\d);/Ⓞ$1;/
       - xform/an(\d);/Ⓨ$1;/
       - xform/ei(\d);/Ⓖ$1;/
-      - xform/en(\d);/Ⓡ$1;/
       - xform/(?:ong|ia)(\d);/Ⓣ$1;/
       - xform/ie(\d);/Ⓙ$1;/
       - xform/ou(\d);/Ⓦ$1;/
       - xform/(?:in|ui)(\d);/Ⓟ$1;/
       - xform/(?:ai|ue)(\d);/Ⓚ$1;/
       - xform/uo(\d);/Ⓘ$1;/
-      - xform/ve(\d);/Ⓗ$1;/
       - xform/un(\d);/Ⓐ$1;/
       - xform/a(\d);/Ⓓ$1;/
       - xform/e(\d);/Ⓜ$1;/
@@ -1398,17 +1317,15 @@ pro:
       - xform/^ch/Ⓘ/
       - xform/^sh/Ⓤ/
       - xform/^zh/Ⓥ/
-      - xform/uang(\d);/Ⓣ$1;/
-      - xform/iong(\d);/Ⓖ$1;/
-      - xform/iao(\d);/Ⓒ$1;/
+      - xform/(?:uang|iu)(\d);/Ⓣ$1;/
+      - xform/(?:iong|uo)(\d);/Ⓖ$1;/
+      - xform/(?:iao|ua)(\d);/Ⓒ$1;/
       - xform/iang(\d);/Ⓛ$1;/
       - xform/ao(\d);/Ⓓ$1;/
       - xform/(?:ong|ia)(\d);/Ⓙ$1;/
       - xform/ian(\d);/Ⓝ$1;/
       - xform/en(\d);/Ⓡ$1;/
       - xform/ang(\d);/Ⓨ$1;/
-      - xform/iu(\d);/Ⓣ$1;/
-      - xform/ua(\d);/Ⓒ$1;/
       - xform/(?:ing|uai)(\d);/Ⓚ$1;/
       - xform/ie(\d);/Ⓑ$1;/
       - xform/uan(\d);/Ⓠ$1;/
@@ -1419,7 +1336,6 @@ pro:
       - xform/(?:in|ui)(\d);/Ⓗ$1;/
       - xform/ou(\d);/Ⓕ$1;/
       - xform/(?:ue|v)(\d);/Ⓥ$1;/
-      - xform/uo(\d);/Ⓖ$1;/
       - xform/ve(\d);/Ⓟ$1;/
       - xform/un(\d);/Ⓜ$1;/
       - xform/a(\d);/Ⓐ$1;/
@@ -1540,42 +1456,32 @@ reverse:
       - xform/(^|')ch/$1Ⓘ/
       - xform/(^|')sh/$1Ⓤ/
       - xform/(^|')zh/$1Ⓥ/
-      - xform/(^|')h/$1Ⓒ/
-      - xform/(^|')n/$1Ⓒ/
-      - xform/(^|')p/$1Ⓚ/
+      - xform/(^|')n/$1Ⓗ/
       - xform/(^|')q/$1Ⓚ/
-      - xform/(^|')r/$1Ⓚ/
+      - xform/(^|')r/$1Ⓟ/
       - xform/(^|')s/$1Ⓜ/
-      - xform/(^|')t/$1Ⓡ/
       - xform/(^|')w/$1Ⓒ/
       - xform/(^|')z/$1Ⓕ/
-      - xform/er(?=$|')/Ⓚ/
+      - xform/(?:uan|ei|er)(?=$|')/Ⓚ/
+      - xform/(?:en|iu)(?=$|')/Ⓟ/
       - xform/iao(?=$|')/Ⓥ/
-      - xform/iang(?=$|')/Ⓒ/
-      - xform/ao(?=$|')/Ⓘ/
+      - xform/(?:ao|ia)(?=$|')/Ⓘ/
       - xform/(?:uang|ian)(?=$|')/Ⓙ/
       - xform/(?:ue|uo)(?=$|')/Ⓖ/
-      - xform/o(?=$|')/Ⓒ/
-      - xform/en(?=$|')/Ⓚ/
-      - xform/ia(?=$|')/Ⓘ/
+      - xform/(?:iang|ou|o)(?=$|')/Ⓗ/
+      - xform/(?:ui|un)(?=$|')/Ⓒ/
       - xform/ve(?=$|')/Ⓥ/
       - xform/(?:ing|ua)(?=$|')/Ⓧ/
       - xform/(?:iong|uai|a)(?=$|')/Ⓜ/
-      - xform/un(?=$|')/Ⓒ/
-      - xform/uan(?=$|')/Ⓚ/
       - xform/ai(?=$|')/Ⓕ/
       - xform/an(?=$|')/Ⓤ/
-      - xform/iu(?=$|')/Ⓚ/
-      - xform/ei(?=$|')/Ⓚ/
-      - xform/ui(?=$|')/Ⓒ/
       - xform/ong(?=$|')/Ⓥ/
-      - xform/(?:eng|in)(?=$|')/Ⓡ/
+      - xform/(?:eng|in)(?=$|')/Ⓣ/
       - xform/(?:ang|ie|v)(?=$|')/Ⓛ/
-      - xform/ou(?=$|')/Ⓒ/
       - xform/e(?=$|')/Ⓨ/
       - xform/i(?=$|')/Ⓓ/
       - xform/u(?=$|')/Ⓑ/
-      - xlit/ⓇⓎⓊⒾⒹⒻⒼⒿⓀⓁⓍⒸⓋⒷⓂ/ryuidfgjklxcvbm/
+      - xlit/ⓉⓎⓊⒾⓅⒹⒻⒼⒽⒿⓀⓁⓍⒸⓋⒷⓂ/tyuipdfghjklxcvbm/
       - xform/'//
       - derive/(.*)[\d~]$/$1/
 
@@ -1586,28 +1492,24 @@ reverse:
       - xform/(^|')ch/$1Ⓘ/
       - xform/(^|')sh/$1Ⓤ/
       - xform/(^|')zh/$1Ⓥ/
-      - xform/(^|')c/$1Ⓕ/
-      - xform/(^|')p/$1Ⓒ/
+      - xform/(^|')f/$1Ⓒ/
       - xform/(^|')q/$1Ⓚ/
-      - xform/(^|')r/$1Ⓒ/
+      - xform/(^|')r/$1Ⓟ/
       - xform/(?:uang|iao)(?=$|')/Ⓥ/
-      - xform/iang(?=$|')/Ⓛ/
+      - xform/(?:iang|en)(?=$|')/Ⓛ/
       - xform/ao(?=$|')/Ⓦ/
       - xform/iong(?=$|')/Ⓢ/
-      - xform/(?:ang|iu)(?=$|')/Ⓕ/
+      - xform/(?:ang|iu)(?=$|')/Ⓒ/
       - xform/ian(?=$|')/Ⓤ/
       - xform/(?:ong|er)(?=$|')/Ⓣ/
       - xform/(?:ia|uo)(?=$|')/Ⓝ/
       - xform/uai(?=$|')/Ⓢ/
       - xform/(?:eng|ie)(?=$|')/Ⓙ/
-      - xform/uan(?=$|')/Ⓖ/
+      - xform/(?:uan|o|v)(?=$|')/Ⓖ/
       - xform/ai(?=$|')/Ⓩ/
       - xform/an(?=$|')/Ⓘ/
-      - xform/en(?=$|')/Ⓛ/
-      - xform/(?:ou|ve)(?=$|')/Ⓒ/
+      - xform/(?:ou|ve)(?=$|')/Ⓟ/
       - xform/(?:ing|ua)(?=$|')/Ⓓ/
-      - xform/o(?=$|')/Ⓖ/
-      - xform/v(?=$|')/Ⓖ/
       - xform/(?:in|ui)(?=$|')/Ⓜ/
       - xform/(?:ei|ue)(?=$|')/Ⓨ/
       - xform/e(?=$|')/Ⓧ/
@@ -1615,7 +1517,7 @@ reverse:
       - xform/a(?=$|')/Ⓢ/
       - xform/i(?=$|')/Ⓚ/
       - xform/u(?=$|')/Ⓑ/
-      - xlit/ⓌⓉⓎⓊⒾⓈⒹⒻⒼⒽⒿⓀⓁⓏⓍⒸⓋⒷⓃⓂ/wtyuisdfghjklzxcvbnm/
+      - xlit/ⓌⓉⓎⓊⒾⓅⓈⒹⒼⒽⒿⓀⓁⓏⓍⒸⓋⒷⓃⓂ/wtyuipsdghjklzxcvbnm/
       - xform/'//
       - derive/(.*)[\d~]$/$1/
 
@@ -1627,7 +1529,7 @@ reverse:
       - xform/(^|')sh/$1Ⓤ/
       - xform/(^|')zh/$1Ⓥ/
       - xform/(?:uang|ian)(?=$|')/Ⓓ/
-      - xform/iang(?=$|')/Ⓧ/
+      - xform/(?:iang|ui)(?=$|')/Ⓧ/
       - xform/ou(?=$|')/Ⓝ/
       - xform/ang(?=$|')/Ⓕ/
       - xform/ie(?=$|')/Ⓩ/
@@ -1635,17 +1537,15 @@ reverse:
       - xform/ing(?=$|')/Ⓛ/
       - xform/(?:iao|uai)(?=$|')/Ⓚ/
       - xform/iu(?=$|')/Ⓢ/
-      - xform/uan(?=$|')/Ⓠ/
+      - xform/(?:uan|ve)(?=$|')/Ⓠ/
       - xform/ai(?=$|')/Ⓟ/
       - xform/an(?=$|')/Ⓡ/
       - xform/ao(?=$|')/Ⓜ/
-      - xform/ui(?=$|')/Ⓧ/
       - xform/(?:uo|o)(?=$|')/Ⓦ/
       - xform/(?:ei|ia)(?=$|')/Ⓖ/
       - xform/(?:ua|in)(?=$|')/Ⓗ/
       - xform/(?:iong|en|v)(?=$|')/Ⓤ/
       - xform/(?:ong|er)(?=$|')/Ⓘ/
-      - xform/ve(?=$|')/Ⓠ/
       - xform/un(?=$|')/Ⓒ/
       - xform/a(?=$|')/Ⓣ/
       - xform/e(?=$|')/Ⓑ/
@@ -1663,13 +1563,13 @@ reverse:
       - xform/(^|')sh/$1Ⓤ/
       - xform/(^|')zh/$1Ⓥ/
       - xform/iao(?=$|')/Ⓧ/
-      - xform/(?:iong|ao)(?=$|')/Ⓐ/
+      - xform/iong(?=$|')/Ⓜ/
       - xform/eng(?=$|')/Ⓥ/
       - xform/(?:uang|ian)(?=$|')/Ⓝ/
       - xform/(?:iang|en)(?=$|')/Ⓡ/
       - xform/ang(?=$|')/Ⓤ/
       - xform/(?:ing|ua)(?=$|')/Ⓟ/
-      - xform/(?:uai|v)(?=$|')/Ⓗ/
+      - xform/(?:uai|v)(?=$|')/Ⓛ/
       - xform/ve(?=$|')/Ⓢ/
       - xform/uan(?=$|')/Ⓞ/
       - xform/an(?=$|')/Ⓨ/
@@ -1680,9 +1580,11 @@ reverse:
       - xform/iu(?=$|')/Ⓠ/
       - xform/ou(?=$|')/Ⓣ/
       - xform/(?:ai|ue)(?=$|')/Ⓚ/
-      - xform/(?:ia|e)(?=$|')/Ⓜ/
+      - xform/(?:ao|ia)(?=$|')/Ⓐ/
+      - xform/e(?=$|')/Ⓜ/
       - xform/(?:in|ui)(?=$|')/Ⓕ/
-      - xform/(?:un|o)(?=$|')/Ⓛ/
+      - xform/un(?=$|')/Ⓗ/
+      - xform/o(?=$|')/Ⓛ/
       - xform/a(?=$|')/Ⓓ/
       - xform/i(?=$|')/Ⓑ/
       - xform/u(?=$|')/Ⓦ/
@@ -1698,18 +1600,16 @@ reverse:
       - xform/(^|')ch/$1Ⓘ/
       - xform/(^|')sh/$1Ⓤ/
       - xform/(^|')zh/$1Ⓥ/
-      - xform/uang(?=$|')/Ⓥ/
+      - xform/(?:uang|ing)(?=$|')/Ⓥ/
       - xform/(?:iong|ong)(?=$|')/Ⓣ/
-      - xform/iao(?=$|')/Ⓚ/
+      - xform/(?:iao|uai)(?=$|')/Ⓚ/
       - xform/(?:iang|ua)(?=$|')/Ⓗ/
       - xform/ao(?=$|')/Ⓟ/
       - xform/eng(?=$|')/Ⓝ/
       - xform/ian(?=$|')/Ⓩ/
       - xform/(?:en|v)(?=$|')/Ⓤ/
       - xform/ang(?=$|')/Ⓕ/
-      - xform/ing(?=$|')/Ⓥ/
-      - xform/uai(?=$|')/Ⓚ/
-      - xform/ve(?=$|')/Ⓧ/
+      - xform/(?:ue|ve|ui)(?=$|')/Ⓧ/
       - xform/uan(?=$|')/Ⓠ/
       - xform/ai(?=$|')/Ⓒ/
       - xform/an(?=$|')/Ⓡ/
@@ -1718,9 +1618,7 @@ reverse:
       - xform/ie(?=$|')/Ⓢ/
       - xform/iu(?=$|')/Ⓖ/
       - xform/ou(?=$|')/Ⓞ/
-      - xform/ue(?=$|')/Ⓧ/
       - xform/e(?=$|')/Ⓜ/
-      - xform/ui(?=$|')/Ⓧ/
       - xform/(?:uo|o)(?=$|')/Ⓦ/
       - xform/un(?=$|')/Ⓙ/
       - xform/(?:ia|a)(?=$|')/Ⓓ/
@@ -1751,21 +1649,18 @@ reverse:
       - xform/ai(?=$|')/Ⓒ/
       - xform/an(?=$|')/Ⓕ/
       - xform/ei(?=$|')/Ⓨ/
-      - xform/ua(?=$|')/Ⓗ/
       - xform/ie(?=$|')/Ⓡ/
       - xform/in(?=$|')/Ⓖ/
       - xform/(?:ue|uo)(?=$|')/Ⓧ/
       - xform/iu(?=$|')/Ⓘ/
-      - xform/ve(?=$|')/Ⓝ/
+      - xform/(?:ve|ui)(?=$|')/Ⓝ/
       - xform/(?:eng|er)(?=$|')/Ⓙ/
       - xform/e(?=$|')/Ⓜ/
-      - xform/ui(?=$|')/Ⓝ/
-      - xform/o(?=$|')/Ⓗ/
+      - xform/(?:ua|o|v)(?=$|')/Ⓗ/
       - xform/un(?=$|')/Ⓔ/
       - xform/a(?=$|')/Ⓓ/
       - xform/i(?=$|')/Ⓛ/
       - xform/u(?=$|')/Ⓑ/
-      - xform/v(?=$|')/Ⓗ/
       - xlit/ⓆⓌⒺⓇⓉⓎⓊⒾⓄⓅⒶⓈⒹⒻⒼⒽⒿⓀⓁⓏⓍⒸⓋⒷⓃⓂ/qwertyuiopasdfghjklzxcvbnm/
       - xform/'//
       - derive/(.*)[\d~]$/$1/
@@ -1777,29 +1672,25 @@ reverse:
       - xform/(^|')ch/$1Ⓘ/
       - xform/(^|')sh/$1Ⓤ/
       - xform/(^|')zh/$1Ⓥ/
-      - xform/uang(?=$|')/Ⓔ/
+      - xform/(?:uang|ing|er)(?=$|')/Ⓔ/
       - xform/iong(?=$|')/Ⓜ/
       - xform/iao(?=$|')/Ⓧ/
-      - xform/iang(?=$|')/Ⓡ/
+      - xform/(?:iang|en)(?=$|')/Ⓡ/
       - xform/ao(?=$|')/Ⓒ/
       - xform/eng(?=$|')/Ⓥ/
       - xform/ang(?=$|')/Ⓤ/
-      - xform/ing(?=$|')/Ⓔ/
       - xform/(?:ian|ua)(?=$|')/Ⓝ/
-      - xform/er(?=$|')/Ⓔ/
-      - xform/uai(?=$|')/Ⓗ/
+      - xform/(?:uai|ve)(?=$|')/Ⓗ/
       - xform/iu(?=$|')/Ⓠ/
       - xform/uan(?=$|')/Ⓞ/
       - xform/an(?=$|')/Ⓨ/
       - xform/ei(?=$|')/Ⓖ/
-      - xform/en(?=$|')/Ⓡ/
       - xform/(?:ong|ia)(?=$|')/Ⓣ/
       - xform/ie(?=$|')/Ⓙ/
       - xform/ou(?=$|')/Ⓦ/
       - xform/(?:in|ui)(?=$|')/Ⓟ/
       - xform/(?:ai|ue)(?=$|')/Ⓚ/
       - xform/uo(?=$|')/Ⓘ/
-      - xform/ve(?=$|')/Ⓗ/
       - xform/un(?=$|')/Ⓐ/
       - xform/a(?=$|')/Ⓓ/
       - xform/e(?=$|')/Ⓜ/
@@ -1817,17 +1708,15 @@ reverse:
       - xform/(^|')ch/$1Ⓘ/
       - xform/(^|')sh/$1Ⓤ/
       - xform/(^|')zh/$1Ⓥ/
-      - xform/uang(?=$|')/Ⓣ/
-      - xform/iong(?=$|')/Ⓖ/
-      - xform/iao(?=$|')/Ⓒ/
+      - xform/(?:uang|iu)(?=$|')/Ⓣ/
+      - xform/(?:iong|uo)(?=$|')/Ⓖ/
+      - xform/(?:iao|ua)(?=$|')/Ⓒ/
       - xform/iang(?=$|')/Ⓛ/
       - xform/ao(?=$|')/Ⓓ/
       - xform/(?:ong|ia)(?=$|')/Ⓙ/
       - xform/ian(?=$|')/Ⓝ/
       - xform/en(?=$|')/Ⓡ/
       - xform/ang(?=$|')/Ⓨ/
-      - xform/iu(?=$|')/Ⓣ/
-      - xform/ua(?=$|')/Ⓒ/
       - xform/(?:ing|uai)(?=$|')/Ⓚ/
       - xform/ie(?=$|')/Ⓑ/
       - xform/uan(?=$|')/Ⓠ/
@@ -1838,7 +1727,6 @@ reverse:
       - xform/(?:in|ui)(?=$|')/Ⓗ/
       - xform/ou(?=$|')/Ⓕ/
       - xform/(?:ue|v)(?=$|')/Ⓥ/
-      - xform/uo(?=$|')/Ⓖ/
       - xform/ve(?=$|')/Ⓟ/
       - xform/un(?=$|')/Ⓜ/
       - xform/a(?=$|')/Ⓐ/
@@ -2041,20 +1929,17 @@ mixed:
       - xform/a([a-zA-Z]*)(?=$|')/Ⓜ$1/
       - xform/e([a-zA-Z]*)(?=$|')/Ⓨ$1/
       - xform/i([a-zA-Z]*)(?=$|')/Ⓓ$1/
-      - xform/o([a-zA-Z]*)(?=$|')/Ⓒ$1/
+      - xform/o([a-zA-Z]*)(?=$|')/Ⓗ$1/
       - xform/u([a-zA-Z]*)(?=$|')/Ⓑ$1/
       - xform/v([a-zA-Z]*)(?=$|')/Ⓛ$1/
       - xform/(^|')([aoe][^']*)(\d)(?=$|')/$1Ⓙ$2$3/
       - xform/(^|')ch([a-z]+)(\d)(?=$|')/$1Ⓘ$2$3/
       - xform/(^|')sh([a-z]+)(\d)(?=$|')/$1Ⓤ$2$3/
       - xform/(^|')zh([a-z]+)(\d)(?=$|')/$1Ⓥ$2$3/
-      - xform/(^|')h/$1Ⓒ/
-      - xform/(^|')n/$1Ⓒ/
-      - xform/(^|')p/$1Ⓚ/
+      - xform/(^|')n/$1Ⓗ/
       - xform/(^|')q/$1Ⓚ/
-      - xform/(^|')r/$1Ⓚ/
+      - xform/(^|')r/$1Ⓟ/
       - xform/(^|')s/$1Ⓜ/
-      - xform/(^|')t/$1Ⓡ/
       - xform/(^|')w/$1Ⓒ/
       - xform/(^|')z/$1Ⓕ/
       - xform/(?:uang|ian)(\d)(?=$|')/Ⓙ$1/
@@ -2064,21 +1949,25 @@ mixed:
       - xform/(?:iong|uai|a)(\d)(?=$|')/Ⓜ$1/
       - xform/ai(\d)(?=$|')/Ⓕ$1/
       - xform/an(\d)(?=$|')/Ⓤ$1/
-      - xform/(?:uan|ei|en|er|iu)(\d)(?=$|')/Ⓚ$1/
+      - xform/(?:uan|ei|er)(\d)(?=$|')/Ⓚ$1/
+      - xform/(?:en|iu)(\d)(?=$|')/Ⓟ$1/
       - xform/(?:iao|ong|ve)(\d)(?=$|')/Ⓥ$1/
-      - xform/(?:eng|in)(\d)(?=$|')/Ⓡ$1/
+      - xform/(?:eng|in)(\d)(?=$|')/Ⓣ$1/
       - xform/(?:ang|ie|v)(\d)(?=$|')/Ⓛ$1/
-      - xform/(?:iang|ou|ui|un|o)(\d)(?=$|')/Ⓒ$1/
+      - xform/(?:iang|ou|o)(\d)(?=$|')/Ⓗ$1/
+      - xform/(?:ui|un)(\d)(?=$|')/Ⓒ$1/
       - xform/e(\d)(?=$|')/Ⓨ$1/
       - xform/i(\d)(?=$|')/Ⓓ$1/
       - xform/u(\d)(?=$|')/Ⓑ$1/
-      - derive/Ⓡ(\d)/Ⓡ/
+      - derive/Ⓣ(\d)/Ⓣ/
       - derive/Ⓨ(\d)/Ⓨ/
       - derive/Ⓤ(\d)/Ⓤ/
       - derive/Ⓘ(\d)/Ⓘ/
+      - derive/Ⓟ(\d)/Ⓟ/
       - derive/Ⓓ(\d)/Ⓓ/
       - derive/Ⓕ(\d)/Ⓕ/
       - derive/Ⓖ(\d)/Ⓖ/
+      - derive/Ⓗ(\d)/Ⓗ/
       - derive/Ⓙ(\d)/Ⓙ/
       - derive/Ⓚ(\d)/Ⓚ/
       - derive/Ⓛ(\d)/Ⓛ/
@@ -2087,9 +1976,9 @@ mixed:
       - derive/Ⓥ(\d)/Ⓥ/
       - derive/Ⓑ(\d)/Ⓑ/
       - derive/Ⓜ(\d)/Ⓜ/
-      - xlit/hnpqrstwz/cckkkmrcf/
-      - xlit/ⓇⓎⓊⒾⒹⒻⒼⒿⓀⓁⓍⒸⓋⒷⓂ/ryuidfgjklxcvbm/
-      - xlit/AEHNOPQRSTWZ/MYCCCKKKMRCF/
+      - xlit/nqrswz/hkpmcf/
+      - xlit/ⓉⓎⓊⒾⓅⒹⒻⒼⒽⒿⓀⓁⓍⒸⓋⒷⓂ/tyuipdfghjklxcvbm/
+      - xlit/AENOQRSWZ/MYHHKPMCF/
       - xform/'//
       - derive/^.+$/\L$0/
 
@@ -2120,13 +2009,12 @@ mixed:
       - xform/(^|')ch([a-z]+)(\d)(?=$|')/$1Ⓘ$2$3/
       - xform/(^|')sh([a-z]+)(\d)(?=$|')/$1Ⓤ$2$3/
       - xform/(^|')zh([a-z]+)(\d)(?=$|')/$1Ⓥ$2$3/
-      - xform/(^|')c([a-z]+)(\d)(?=$|')/$1Ⓕ$2$3/
-      - xform/(^|')p([a-z]+)(\d)(?=$|')/$1Ⓒ$2$3/
+      - xform/(^|')f([a-z]+)(\d)(?=$|')/$1Ⓒ$2$3/
       - xform/(^|')q([a-z]+)(\d)(?=$|')/$1Ⓚ$2$3/
-      - xform/(^|')r([a-z]+)(\d)(?=$|')/$1Ⓒ$2$3/
+      - xform/(^|')r([a-z]+)(\d)(?=$|')/$1Ⓟ$2$3/
       - xform/(?:uang|iao)(\d)(?=$|')/Ⓥ$1/
       - xform/ao(\d)(?=$|')/Ⓦ$1/
-      - xform/(?:ang|iu)(\d)(?=$|')/Ⓕ$1/
+      - xform/(?:ang|iu)(\d)(?=$|')/Ⓒ$1/
       - xform/ian(\d)(?=$|')/Ⓤ$1/
       - xform/(?:ong|er)(\d)(?=$|')/Ⓣ$1/
       - xform/(?:ia|uo)(\d)(?=$|')/Ⓝ$1/
@@ -2134,7 +2022,7 @@ mixed:
       - xform/ai(\d)(?=$|')/Ⓩ$1/
       - xform/an(\d)(?=$|')/Ⓘ$1/
       - xform/(?:iang|en)(\d)(?=$|')/Ⓛ$1/
-      - xform/(?:ou|ve)(\d)(?=$|')/Ⓒ$1/
+      - xform/(?:ou|ve)(\d)(?=$|')/Ⓟ$1/
       - xform/(?:ing|ua)(\d)(?=$|')/Ⓓ$1/
       - xform/(?:uan|o|v)(\d)(?=$|')/Ⓖ$1/
       - xform/(?:in|ui)(\d)(?=$|')/Ⓜ$1/
@@ -2149,9 +2037,9 @@ mixed:
       - derive/Ⓨ(\d)/Ⓨ/
       - derive/Ⓤ(\d)/Ⓤ/
       - derive/Ⓘ(\d)/Ⓘ/
+      - derive/Ⓟ(\d)/Ⓟ/
       - derive/Ⓢ(\d)/Ⓢ/
       - derive/Ⓓ(\d)/Ⓓ/
-      - derive/Ⓕ(\d)/Ⓕ/
       - derive/Ⓖ(\d)/Ⓖ/
       - derive/Ⓗ(\d)/Ⓗ/
       - derive/Ⓙ(\d)/Ⓙ/
@@ -2164,9 +2052,9 @@ mixed:
       - derive/Ⓑ(\d)/Ⓑ/
       - derive/Ⓝ(\d)/Ⓝ/
       - derive/Ⓜ(\d)/Ⓜ/
-      - xlit/ⓌⓉⓎⓊⒾⓈⒹⒻⒼⒽⒿⓀⓁⓏⓍⒸⓋⒷⓃⓂ/wtyuisdfghjklzxcvbnm/
-      - xlit/cpqr/fckc/
-      - xlit/ACEOPQR/SFXGCKC/
+      - xlit/ⓌⓉⓎⓊⒾⓅⓈⒹⒼⒽⒿⓀⓁⓏⓍⒸⓋⒷⓃⓂ/wtyuipsdghjklzxcvbnm/
+      - xlit/fqr/ckp/
+      - xlit/AEFOQR/SXCGKP/
       - xform/'//
       - derive/^.+$/\L$0/
 
@@ -2270,19 +2158,17 @@ mixed:
       - xform/i([a-zA-Z]*)(?=$|')/Ⓑ$1/
       - xform/o([a-zA-Z]*)(?=$|')/Ⓛ$1/
       - xform/u([a-zA-Z]*)(?=$|')/Ⓦ$1/
-      - xform/v([a-zA-Z]*)(?=$|')/Ⓗ$1/
+      - xform/v([a-zA-Z]*)(?=$|')/Ⓛ$1/
       - xform/(^|')([aoe][^']*)(\d)(?=$|')/$1Ⓔ$2$3/
       - xform/(^|')ch([a-z]+)(\d)(?=$|')/$1Ⓘ$2$3/
       - xform/(^|')sh([a-z]+)(\d)(?=$|')/$1Ⓤ$2$3/
       - xform/(^|')zh([a-z]+)(\d)(?=$|')/$1Ⓥ$2$3/
       - xform/iao(\d)(?=$|')/Ⓧ$1/
-      - xform/(?:iong|ao)(\d)(?=$|')/Ⓐ$1/
       - xform/eng(\d)(?=$|')/Ⓥ$1/
       - xform/(?:uang|ian)(\d)(?=$|')/Ⓝ$1/
       - xform/(?:iang|en)(\d)(?=$|')/Ⓡ$1/
       - xform/ang(\d)(?=$|')/Ⓤ$1/
       - xform/(?:ing|ua)(\d)(?=$|')/Ⓟ$1/
-      - xform/(?:uai|v)(\d)(?=$|')/Ⓗ$1/
       - xform/ve(\d)(?=$|')/Ⓢ$1/
       - xform/uan(\d)(?=$|')/Ⓞ$1/
       - xform/an(\d)(?=$|')/Ⓨ$1/
@@ -2293,9 +2179,11 @@ mixed:
       - xform/iu(\d)(?=$|')/Ⓠ$1/
       - xform/ou(\d)(?=$|')/Ⓣ$1/
       - xform/(?:ai|ue)(\d)(?=$|')/Ⓚ$1/
-      - xform/(?:ia|e)(\d)(?=$|')/Ⓜ$1/
+      - xform/(?:ao|ia)(\d)(?=$|')/Ⓐ$1/
+      - xform/(?:iong|e)(\d)(?=$|')/Ⓜ$1/
       - xform/(?:in|ui)(\d)(?=$|')/Ⓕ$1/
-      - xform/(?:un|o)(\d)(?=$|')/Ⓛ$1/
+      - xform/un(\d)(?=$|')/Ⓗ$1/
+      - xform/(?:uai|o|v)(\d)(?=$|')/Ⓛ$1/
       - xform/a(\d)(?=$|')/Ⓓ$1/
       - xform/i(\d)(?=$|')/Ⓑ$1/
       - xform/u(\d)(?=$|')/Ⓦ$1/
@@ -2725,10 +2613,10 @@ lxsq:
     - xlit/qwertyuiopasdfghjklzxcvbnm/qwwntyscxhhmdfghjjlwxfzbnm/
 lx17:
   __append:
-    - xlit/qwertyuiopasdfghjklzxcvbnm/kcykryuickmmdfgcjklfxcvbcm/
+    - xlit/qwertyuiopasdfghjklzxcvbnm/kcyptyuihpmmdfghjklfxcvbhm/
 lx20:
   __append:
-    - xlit/qwertyuiopasdfghjklzxcvbnm/kwxctyuigcssdfghjklzxfvbnm/
+    - xlit/qwertyuiopasdfghjklzxcvbnm/kwxptyuigpssdcghjklzxcvbnm/
 lx23:
   __append:
     - xlit/qwertyuiopasdfghjklzxcvbnm/qwbrtyuiwptsdfghjklzxcvbnm/
