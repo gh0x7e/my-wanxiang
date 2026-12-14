@@ -122,11 +122,13 @@ local jian_files = {
     ["wanxiang_phrase.custom.yaml"] = true,
 }
 
+local schema_name_set = {}
+for _, value in ipairs(schema_names) do
+    schema_name_set[value] = true
+end
+
 local function is_schema_name(name)
-    for _, value in ipairs(schema_names) do
-        if name == value then return true end
-    end
-    return false
+    return schema_name_set[name] == true
 end
 
 local function is_jian_token(name)
@@ -223,24 +225,39 @@ local function emit(seg, message)
     yield(Candidate("switch", seg.start, seg._end, message, ""))
 end
 
--- 旧版 english 配置引用了已删除的 /english/ 组，归一为空补丁。
+-- 旧版 english 配置引用了已删除的 /english/ 组，归一为空补丁（每个进程只查一次）。
+local english_checked = false
 local function cleanup_english(user_dir)
+    if english_checked then return false end
+
     local p = user_dir .. "/wanxiang_english.custom.yaml"
-    if not file_exists(p) then return false end
+    if not file_exists(p) then
+        english_checked = true
+        return false
+    end
 
     local content = read_file(p)
-    if not content or not content:find("/english/", 1, true) then return false end
-    return write_file(p, "patch: {}\n")
+    if not content or not content:find("/english/", 1, true) then
+        english_checked = true
+        return false
+    end
+    english_checked = write_file(p, "patch: {}\n")
+    return english_checked
 end
 
 local function translator(input, seg, env)
     local profile, main_file = get_scheme_info(env)
     if not profile then return end
 
+    -- 先做纯内存的命令匹配，非命令击键直接返回，不碰 rime_api
+    local target_schema = schema_map[input]
+    local is_aux = input == "/zjf" or input == "/jjf"
+    if not target_schema and not is_aux then return end
+
     local user_dir = rime_api.get_user_data_dir()
 
     -- 直接 / 间接辅助
-    if input == "/zjf" or input == "/jjf" then
+    if is_aux then
         local target_aux = input == "/zjf" and "直接辅助" or "间接辅助"
         local p = user_dir .. "/" .. main_file
         if not file_exists(p) then
@@ -272,9 +289,6 @@ local function translator(input, seg, env)
         end
         return
     end
-
-    local target_schema = schema_map[input]
-    if not target_schema then return end
 
     local shared_dir = rime_api.get_shared_data_dir()
 

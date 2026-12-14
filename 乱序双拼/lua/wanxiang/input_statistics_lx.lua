@@ -31,6 +31,12 @@ local DEFAULT_TITLES = {
     {50000, "🚀·运指如飞"}, {10000, "🌟·渐入佳境"},
     {0, "🌱·初学乍练"},
 }
+local PLATFORM_NAMES = {
+    Weasel="小狼毫", trime="同文输入法", hamster3="元书输入法",
+    hamster="仓输入法", lyraime="灵韵输入法", xime="曦码输入法",
+    ["Cobra​"]="元书输入法(PC)", default="超越输入法",
+}
+
 -- 仅保留 wanxiang_algebra_lx.yaml 中的乱序系列方案。
 local FINGER_STYLE_MAP = {
     pinyin="全拼", lxsq="乱序十七", lx17="十七优化",
@@ -59,7 +65,10 @@ local INPUT_METHOD_MARKER_ORDER = {
     "Ⅰ", "Ⅱ", "Ⅲ", "Ⅳ", "Ⅴ", "Ⅵ", "Ⅶ", "Ⅷ", "Ⅸ", "Ⅹ",
 }
 
+-- 结果按 env 缓存：algebra 在会话内不变，不必每次报表都扫整张规则表。
 local function get_input_method_type(env)
+    if env.input_method_type then return env.input_method_type end
+
     local config = env.engine.schema.config
     local algebra = config:get_list("speller/algebra")
     if algebra then
@@ -70,14 +79,18 @@ local function get_input_method_type(env)
                 for _, symbol in ipairs(INPUT_METHOD_MARKER_ORDER) do
                     if rule:find(symbol, 1, true) then
                         local id = INPUT_METHOD_MARKERS[symbol]
-                        if id then return id end
+                        if id then
+                            env.input_method_type = id
+                            return id
+                        end
                     end
                 end
             end
         end
     end
     -- 乱序双拼等未设置标记的方案：回退到方案显示名。
-    return env.engine.schema.schema_name or "unknown"
+    env.input_method_type = env.engine.schema.schema_name or "unknown"
+    return env.input_method_type
 end
 
 -- 内部设备键固定为 8 位十六进制：
@@ -247,21 +260,26 @@ local function day_id(timestamp)
     return string.format("%04d%02d%02d", date.year, date.month, date.day)
 end
 
+-- 热路径（每次击键）只做一次 os.time() 比较，最多每 60 秒重算一次日期串。
+local cached_day_id, cached_day_at = nil, 0
+local function today_id()
+    local now = os.time()
+    if not cached_day_id or now < cached_day_at or now - cached_day_at >= 60 then
+        cached_day_at = now
+        cached_day_id = day_id(now)
+    end
+    return cached_day_id
+end
+
 local function is_chinese(code)
     return (code >= 0x4E00 and code <= 0x9FFF)
         or (code >= 0x3400 and code <= 0x4DBF)
         or (code >= 0x20000 and code <= 0x2A6DF)
-        or (code >= 0x2A700 and code <= 0x2B73F)
-        or (code >= 0x2B740 and code <= 0x2B81F)
-        or (code >= 0x2B820 and code <= 0x2CEAF)
-        or (code >= 0x2CEB0 and code <= 0x2EBEF)
-        or (code >= 0x30000 and code <= 0x3134F)
-        or (code >= 0x31350 and code <= 0x323AF)
-        or (code >= 0x2EBF0 and code <= 0x2EE5F)
+        or (code >= 0x2A700 and code <= 0x2EE5F)
+        or (code >= 0x30000 and code <= 0x323AF)
         or (code >= 0xF900 and code <= 0xFAFF)
         or (code >= 0x2F800 and code <= 0x2FA1F)
-        or (code >= 0x2E80 and code <= 0x2EFF)
-        or (code >= 0x2F00 and code <= 0x2FDF)
+        or (code >= 0x2E80 and code <= 0x2FDF)
 end
 
 local function chinese_length(text)
@@ -425,18 +443,18 @@ local function observe_input_activity(env, input)
     end
     if input == env.last_observed_input then return end
     env.last_observed_input = input
-    local day = day_id()
+    local day = today_id()
     ensure_sample(env.average_sample, day, timestamp_ms, env.average_gap_ms,
-        function() finish_average(env) end)
+        env.finish_average_tick)
     ensure_sample(env.peak_sample, day, timestamp_ms, env.continuous_gap_ms,
-        function() finish_peak(env) end)
+        env.finish_peak_tick)
     env.average_sample.last_activity = timestamp_ms
     env.peak_sample.last_activity = timestamp_ms
 end
 
 local function commit_to_speed(env, day, timestamp_ms, characters, code_length, allow_peak)
     ensure_sample(env.average_sample, day, timestamp_ms, env.average_gap_ms,
-        function() finish_average(env) end)
+        env.finish_average_tick)
     local average = env.average_sample
     average.last_activity = timestamp_ms
     average.last_commit = timestamp_ms
@@ -444,7 +462,7 @@ local function commit_to_speed(env, day, timestamp_ms, characters, code_length, 
 
     if allow_peak then
         ensure_sample(env.peak_sample, day, timestamp_ms, env.continuous_gap_ms,
-            function() finish_peak(env) end)
+            env.finish_peak_tick)
         local peak = env.peak_sample
         peak.last_activity = timestamp_ms
         peak.last_commit = timestamp_ms
@@ -608,13 +626,8 @@ local function aggregate_statistics(env, start_day, end_day, device_id,
 end
 
 local function platform_info(name, version)
-    local names = {
-        Weasel="小狼毫", trime="同文输入法", hamster3="元书输入法",
-        hamster="仓输入法", lyraime="灵韵输入法", xime="曦码输入法",
-        ["Cobra​"]="元书输入法(PC)", default="超越输入法",
-    }
     version = tostring(version or "")
-    return names[name] or name or "",
+    return PLATFORM_NAMES[name] or name or "",
         version:match("^([vV]?%d+%.%d+%.%d+)") or version
 end
 
@@ -847,6 +860,15 @@ local function init(env)
         total=config:get_string("input_stats/triggers/total") or "/tj",
         history=config:get_string("input_stats/triggers/history") or "/htj",
     }
+    -- 触发词首字符集合：translator 每次击键先用它短路，非命令不入报表。
+    env.trigger_heads = {}
+    for _, trigger in pairs(env.triggers) do
+        local head = tostring(trigger):sub(1, 1)
+        if head ~= "" then env.trigger_heads[head] = true end
+    end
+    -- 热路径回调只建一次，避免每次击键新建闭包。
+    env.finish_average_tick = function() finish_average(env) end
+    env.finish_peak_tick = function() finish_peak(env) end
     acquire_db(env)
     env.stat_notifier = env.engine.context.commit_notifier:connect(
         function(context)
@@ -871,6 +893,8 @@ end
 
 local function translator(input, seg, env)
     observe_input_activity(env, input)
+    -- 非触发词直接返回，避免每次击键都算日期/跑报表
+    if not env.trigger_heads[(input or ""):sub(1, 1)] then return end
     local title, subtitle, start_day, end_day, device_id,
         speed_start_day, speed_end_day = standard_report(input, env)
     local data
