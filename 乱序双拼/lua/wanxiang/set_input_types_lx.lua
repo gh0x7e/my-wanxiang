@@ -60,6 +60,11 @@ local schema_map = {
     ["/pinyin"] = "全拼",
 }
 
+local aux_map = {
+    ["/zjf"] = "直接辅助",
+    ["/jjf"] = "间接辅助",
+}
+
 -- 键位方案 → 简码组
 local jian_map = {
     ["全拼"]     = "26jian",
@@ -105,8 +110,6 @@ local jian_tokens = {
     lxsq = true, lx17 = true,
     ["26jian"] = true, ["18jian"] = true, ["14jian"] = true,
 }
-
-local old_jian = { "18jian", "14jian" }
 
 -- 各文件改写的引用类型
 local scheme_files = {
@@ -182,9 +185,7 @@ local function replace_schema_content(content, file_name, target_schema)
 
     -- 官方遗留的 18/14jian 组不存在，注释掉免报错
     if not jian_files[file_name] then
-        for _, token in ipairs(old_jian) do
-            updated = updated:gsub("(\n[ \t]*)(%-[ \t]*wanxiang_algebra_lx:/" .. token .. ")", "%1#%2")
-        end
+        updated = updated:gsub("(\n[ \t]*)(%-[ \t]*wanxiang_algebra_lx:/1[84]jian)", "%1#%2")
     end
 
     return updated, matched
@@ -246,19 +247,20 @@ local function cleanup_english(user_dir)
 end
 
 local function translator(input, seg, env)
+    -- 非命令击键直接返回，不读 schema_id、不碰 rime_api
+    if not input or input:byte(1) ~= 47 then return end
+
+    local target_schema = schema_map[input]
+    local target_aux = aux_map[input]
+    if not target_schema and not target_aux then return end
+
     local profile, main_file = get_scheme_info(env)
     if not profile then return end
-
-    -- 先做纯内存的命令匹配，非命令击键直接返回，不碰 rime_api
-    local target_schema = schema_map[input]
-    local is_aux = input == "/zjf" or input == "/jjf"
-    if not target_schema and not is_aux then return end
 
     local user_dir = rime_api.get_user_data_dir()
 
     -- 直接 / 间接辅助
-    if is_aux then
-        local target_aux = input == "/zjf" and "直接辅助" or "间接辅助"
+    if target_aux then
         local p = user_dir .. "/" .. main_file
         if not file_exists(p) then
             emit(seg, "未找到当前配置，请先切换双拼方案")

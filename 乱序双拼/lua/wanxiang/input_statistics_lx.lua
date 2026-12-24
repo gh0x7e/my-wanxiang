@@ -24,6 +24,9 @@ local DAY_FIELDS = {
     ["commit_length/3"]="length_3",
     ["commit_length/4"]="length_4",
     ["commit_length/5_plus"]="length_5_plus",
+    ["commit_rank/first"]="first_commits",
+    ["commit_rank/second"]="second_commits",
+    ["commit_rank/other"]="other_commits",
 }
 local DEFAULT_TITLES = {
     {5000000, "⌨️·天人合一"}, {1000000, "⌨️·登峰造极"},
@@ -31,11 +34,45 @@ local DEFAULT_TITLES = {
     {50000, "🚀·运指如飞"}, {10000, "🌟·渐入佳境"},
     {0, "🌱·初学乍练"},
 }
-local PLATFORM_NAMES = {
-    Weasel="小狼毫", trime="同文输入法", hamster3="元书输入法",
-    hamster="仓输入法", lyraime="灵韵输入法", xime="曦码输入法",
-    ["Cobra​"]="元书输入法(PC)", default="超越输入法",
+-- 前端显示名参照上游 wanxiang.get_frontend_info()（仅名称）。
+local FRONTEND_NAMES = {
+    ["wanxiang.pinyin.ime"]="万象输入法", ["中州鹅"]="中州鹅",
+    trime="同文输入法", lyraime="灵韵输入法", hamster="仓输入法",
+    hamster3="元书输入法", xime="曦码输入法", kime="曦码输入法",
+    ["xime yao"]="曦码·曜", ximeche="曦码·澈",
+    rimes="犀术输入法", rimes_ios="犀术输入法", rabbit="玉兔毫",
+    weasel="小狼毫", squirrel="鼠须管", cobra="元书输入法（桌面）",
+    ["fcitx-rime"]="小企鹅输入法", ["ibus-rime"]="IBus Rime",
 }
+local cached_frontend_name
+local function frontend_name()
+    if cached_frontend_name then return cached_frontend_name end
+
+    local raw = SOFTWARE_NAME or ""
+    local code = raw:lower():gsub("\226\128\139", ""):match("^%s*(.-)%s*$")
+    local declared = rime_api.get_distribution_name
+        and rime_api.get_distribution_name() or ""
+    local name = FRONTEND_NAMES[code] or FRONTEND_NAMES[declared:lower()]
+    if not name then
+        if declared ~= "" and declared:lower() ~= "rime"
+            and declared:lower() ~= "default" then
+            name = declared
+        else
+            local user = (rime_api.get_user_data_dir() or ""):lower()
+            local shared = rime_api.get_shared_data_dir
+                and rime_api.get_shared_data_dir() or ""
+            shared = shared:lower()
+            if user:find("app.flytype.hmos.bim", 1, true)
+                or shared:find("app.flytype.hmos.bim", 1, true) then
+                name = "超越输入法"
+            else
+                name = code ~= "" and code ~= "default" and raw or "Rime"
+            end
+        end
+    end
+    cached_frontend_name = name
+    return name
+end
 
 -- 仅保留 wanxiang_algebra_lx.yaml 中的乱序系列方案。
 local FINGER_STYLE_MAP = {
@@ -199,11 +236,6 @@ local function release_db(env)
     collectgarbage()
 end
 
-local function make_raw_key(key, device_id)
-    if not key or key == "" or not is_device_id(device_id) then return nil end
-    return key .. RECORD_SEPARATOR .. device_id
-end
-
 local function parse_raw_key(raw_key)
     if type(raw_key) ~= "string" then return nil, nil end
     local split = raw_key:find(RECORD_SEPARATOR, 1, true)
@@ -248,10 +280,9 @@ local function scan_prefix(env, prefix, device_id, handler)
     end
 end
 
+local get_time_ms = rime_api and rime_api.get_time_ms
 local function monotonic_ms()
-    if rime_api and rime_api.get_time_ms then
-        return math.floor(rime_api.get_time_ms())
-    end
+    if get_time_ms then return math.floor(get_time_ms()) end
     return os.time() * 1000
 end
 
@@ -260,13 +291,14 @@ local function day_id(timestamp)
     return string.format("%04d%02d%02d", date.year, date.month, date.day)
 end
 
--- 热路径（每次击键）只做一次 os.time() 比较，最多每 60 秒重算一次日期串。
+-- 热路径（每次击键）用单调时间节流，最多每 60 秒调用一次 os.time()。
 local cached_day_id, cached_day_at = nil, 0
-local function today_id()
-    local now = os.time()
-    if not cached_day_id or now < cached_day_at or now - cached_day_at >= 60 then
-        cached_day_at = now
-        cached_day_id = day_id(now)
+local function today_id(timestamp_ms)
+    if not cached_day_id or timestamp_ms < cached_day_at
+        or timestamp_ms - cached_day_at >= 60000
+    then
+        cached_day_at = timestamp_ms
+        cached_day_id = day_id(os.time())
     end
     return cached_day_id
 end
@@ -293,6 +325,7 @@ end
 local function new_stats()
     return {
         characters=0, commits=0,
+        first_commits=0, second_commits=0, other_commits=0,
         code_keystrokes=0, code_characters=0,
         average_characters=0, average_milliseconds=0, average_sessions=0,
         peak_speed=nil,
@@ -304,9 +337,9 @@ end
 local function stats_add(env, key, amount)
     local db = get_db(env)
     if env.stats_db_error or not db then return false end
+    if not key or key == "" or not env.device_suffix then return false end
 
-    local raw_key = make_raw_key(key, env.device_id)
-    if not raw_key then return false end
+    local raw_key = key .. env.device_suffix
 
     -- 每次写入前读取当前值，避免多个 env 的本地缓存交替覆盖同一统计键。
     -- 注意：fetch/update 并非跨线程原子加法；并行写入仍需底层同步保证。
@@ -435,15 +468,16 @@ local function finish_stale(env, timestamp_ms)
 end
 
 local function observe_input_activity(env, input)
-    local timestamp_ms = monotonic_ms()
-    if not input or input == "" or input:sub(1, 1) == "/" then
+    if not input or input == "" or input:byte(1) == 47 then
+        local timestamp_ms = monotonic_ms()
         finish_stale(env, timestamp_ms)
         env.last_observed_input = input or ""
         return
     end
     if input == env.last_observed_input then return end
     env.last_observed_input = input
-    local day = today_id()
+    local timestamp_ms = monotonic_ms()
+    local day = today_id(timestamp_ms)
     ensure_sample(env.average_sample, day, timestamp_ms, env.average_gap_ms,
         env.finish_average_tick)
     ensure_sample(env.peak_sample, day, timestamp_ms, env.continuous_gap_ms,
@@ -485,7 +519,7 @@ local function is_valid_speed_commit(env, characters, code_length)
     return characters <= math.max(4, code_length * 2)
 end
 
-local function record_stats(env, characters, code_length, candidate_type)
+local function record_stats(env, characters, code_length, candidate_type, rank)
     local timestamp_ms = monotonic_ms()
     local day = day_id()
     local prefix = DAY_PREFIX .. day .. "/"
@@ -501,7 +535,9 @@ local function record_stats(env, characters, code_length, candidate_type)
         or characters == 3 and "commit_length/3"
         or characters == 4 and "commit_length/4"
         or "commit_length/5_plus"
-    stats_add(env, prefix .. field, 1)
+    if stats_add(env, prefix .. field, 1) then
+        stats_add(env, prefix .. "commit_rank/" .. rank, 1)
+    end
 
     if is_valid_speed_commit(env, characters, code_length) then
         commit_to_speed(env, day, timestamp_ms, characters, code_length,
@@ -625,9 +661,9 @@ local function aggregate_statistics(env, start_day, end_day, device_id,
     return stats.commits > 0 and stats or nil
 end
 
-local function platform_info(name, version)
+local function platform_info(version)
     version = tostring(version or "")
-    return PLATFORM_NAMES[name] or name or "",
+    return frontend_name(),
         version:match("^([vV]?%d+%.%d+%.%d+)") or version
 end
 
@@ -681,13 +717,20 @@ local function format_summary(title, subtitle, data, env)
     local average_speed = data.average_milliseconds > 0
         and math.floor(data.average_characters * 60000
             / data.average_milliseconds + 0.5) or nil
+    -- 旧记录没有候选位次。按已有位次记录的上屏总数计算。
+    local tracked_commits = data.first_commits + data.second_commits + data.other_commits
+    local first_rate, second_rate = "--", "--"
+    if tracked_commits > 0 then
+        first_rate = string.format("%.1f%%", data.first_commits / tracked_commits * 100)
+        second_rate = string.format("%.1f%%", data.second_commits / tracked_commits * 100)
+    end
     local p = {
         data.length_1 / data.commits * 100, data.length_2 / data.commits * 100,
         data.length_3 / data.commits * 100, data.length_4 / data.commits * 100,
         data.length_5_plus / data.commits * 100,
     }
     local software, version = platform_info(
-        SOFTWARE_NAME, rime_api.get_distribution_version()
+        rime_api.get_distribution_version()
     )
     local style = get_input_method_type(env)
     local zwsp = "\226\128\139"
@@ -700,6 +743,7 @@ local function format_summary(title, subtitle, data, env)
         "📊 综合数据" .. zwsp .. "\n" ..
         "  均速：%s 字/分  上屏：%d" .. zwsp .. "\n" ..
         "  峰速：%s 字/分  字数：%d" .. zwsp .. "\n" ..
+        "  首选：%s  次选：%s" .. zwsp .. "\n" ..
         "🏆 段位：%s" .. zwsp .. "\n" ..
         "───────────────" .. zwsp .. "\n" ..
         "⚡ 核心效率" .. zwsp .. "\n" ..
@@ -718,7 +762,8 @@ local function format_summary(title, subtitle, data, env)
         "◉ 前端：%s %s" .. zwsp,
         average_speed and tostring(average_speed) or "--", math.floor(data.commits),
         data.peak_speed and tostring(data.peak_speed) or "--",
-        math.floor(data.characters), user_title(env, data.lifetime_characters),
+        math.floor(data.characters), first_rate, second_rate,
+        user_title(env, data.lifetime_characters),
         average_code, phrase_rate,
         math.floor(p[1]), draw_bar(p[1]), math.floor(p[2]), draw_bar(p[2]),
         math.floor(p[3]), draw_bar(p[3]), math.floor(p[4]), draw_bar(p[4]),
@@ -795,9 +840,26 @@ local function history_report(input, env)
         or "※ 正在查询中... 请继续输入完整的年/月/日", "⏳"
 end
 
+local function commit_rank(context, candidate)
+    local composition = context.composition
+    local segment = composition:back()
+    -- 分步确认的编辑器可能在最后选中的候选后留一个空段。
+    if not candidate and segment and segment.start == segment._end then
+        local segments = composition:toSegmentation()
+        if segments.size > 1 then
+            segment = segments:get_at(segments.size - 2)
+            candidate = segment:get_selected_candidate()
+        end
+    end
+    local index = candidate and segment.selected_index
+    if index == 0 then return "first" end
+    if index == 1 then return "second" end
+    return "other"
+end
+
 local function on_commit(context, env)
     local text = context:get_commit_text()
-    if not text or text == "" or text:sub(1, 1) == "/" then return end
+    if not text or text == "" or text:byte(1) == 47 then return end
 
     local characters = chinese_length(text)
     if characters == 0 then return end
@@ -815,7 +877,7 @@ local function on_commit(context, env)
     if code == "" then code = env.last_observed_input or "" end
     local code_length = #code
 
-    record_stats(env, characters, code_length, candidate_type)
+    record_stats(env, characters, code_length, candidate_type, commit_rank(context, cand))
 end
 
 local function bounded_int(config, key, default, minimum, maximum)
@@ -828,6 +890,8 @@ local function init(env)
     env.stats_db_name = config:get_string("input_stats/db_name") or "stats"
     if env.stats_db_name == "" then env.stats_db_name = "stats" end
     env.device_id = get_device_id(config)
+    -- device_id 已归一为 8 位十六进制，写入键直接拼后缀，免去每次写入校验。
+    env.device_suffix = RECORD_SEPARATOR .. env.device_id
     env.continuous_gap_ms = bounded_int(config, "input_stats/continuous_gap_ms",
         DEFAULT_CONTINUOUS_GAP_MS, 200, 5000)
     env.average_gap_ms = bounded_int(config, "input_stats/average_gap_ms",
@@ -860,11 +924,11 @@ local function init(env)
         total=config:get_string("input_stats/triggers/total") or "/tj",
         history=config:get_string("input_stats/triggers/history") or "/htj",
     }
-    -- 触发词首字符集合：translator 每次击键先用它短路，非命令不入报表。
+    -- 触发词首字节集合：translator 每次击键先用它短路，非命令不入报表。
     env.trigger_heads = {}
     for _, trigger in pairs(env.triggers) do
-        local head = tostring(trigger):sub(1, 1)
-        if head ~= "" then env.trigger_heads[head] = true end
+        local head = tostring(trigger):byte(1)
+        if head then env.trigger_heads[head] = true end
     end
     -- 热路径回调只建一次，避免每次击键新建闭包。
     env.finish_average_tick = function() finish_average(env) end
@@ -894,7 +958,8 @@ end
 local function translator(input, seg, env)
     observe_input_activity(env, input)
     -- 非触发词直接返回，避免每次击键都算日期/跑报表
-    if not env.trigger_heads[(input or ""):sub(1, 1)] then return end
+    local head = input and input:byte(1)
+    if not head or not env.trigger_heads[head] then return end
     local title, subtitle, start_day, end_day, device_id,
         speed_start_day, speed_end_day = standard_report(input, env)
     local data
